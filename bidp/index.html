@@ -721,6 +721,46 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
 .dia .ar{fill:none;stroke:var(--badge);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dia .pl{fill:var(--badge)}
 .dia-pc text{font-size:19px}.dia-pc .tl{font-size:16px}.dia-pc .tl1{font-size:17px}.dia-pc .lb{font-size:17px}.dia-pc .bil{font-size:19px}.dia .plt{fill:var(--badge-ink);font-size:14px;font-weight:700;letter-spacing:.08em}.dia-pc .plt{font-size:17px}
+
+/* 依頼 037 段 2（2026-12-02）：3 ステップのねらい・よくある質問・最後の CTA */
+.step-aim{background:var(--card);border-radius:calc(var(--r-card) * .7);padding:14px 10px 16px;margin:0 -8px;box-shadow:inset 0 0 0 1.5px var(--hi-2)}
+.step-aim .step-lbl{color:var(--badge)}
+.step-aim .blist li{color:var(--ink);font-weight:500}
+.step-col:not(.step-aim) + .step-col{border-top:1px dashed var(--rail);padding-top:20px}
+.chg-card{word-break:auto-phrase}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{margin:0;font-size:inherit}
+.faq-btn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px 1fr 28px;column-gap:10px;align-items:start;width:100%;min-height:44px;padding:18px 0;cursor:pointer;
+  font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.7;text-wrap:pretty;word-break:auto-phrase}
+.faq-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.faq .qa{font-family:var(--font-en);font-weight:600;font-size:15px;line-height:1.75;color:var(--badge)}
+.faq-a .qa{color:var(--sub)}
+/* ＋ → −：縦棒だけ 90° 回して横棒に重ねる */
+.faq-ico{position:relative;width:28px;height:28px;margin-top:-1px;border-radius:50%;background:var(--hi);transition:background .18s}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--badge)}
+.faq-ico::after{transition:transform .28s cubic-bezier(.2,0,0,1)}
+.faq-btn[aria-expanded="false"] .faq-ico::after{transform:rotate(90deg)}
+@media (hover:hover) and (pointer:fine){ .faq-btn:hover .faq-ico{background:var(--hi-2)} }
+/* 開閉：行の高さを 0fr ⇄ 1fr。閉じた中身は visibility で読み上げとタブ移動から外す */
+.faq-panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.2,0,0,1),opacity .2s ease-out,visibility 0s}
+.faq-clip{overflow:hidden;min-height:0}
+.faq-a{display:grid;grid-template-columns:24px 1fr;column-gap:10px;padding:0 38px 20px 0;font-size:14.5px;line-height:1.9;text-wrap:pretty;word-break:auto-phrase}
+.faq-a p{margin:0}
+.faq-panel[data-closed]{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .22s cubic-bezier(.2,0,0,1),opacity .14s ease-in,visibility 0s linear .22s}
+.faq.is-init .faq-panel,.faq.is-init .faq-ico::after{transition:none !important}
+@media (prefers-reduced-motion:reduce){ .faq-panel,.faq-panel[data-closed],.faq-ico::after{transition:none} }
+.sec-head[data-orn="10"] h2::before{border-radius:18%}
+.sec-head[data-orn="10"] h2{--oc:var(--il2);--os:40px;--or:-26px;--ob:-10px;--orr:10deg;--odur:52s;--odir:reverse}
+.cta-sec.bg-tint .cta{background:var(--card)}
+.ft{border-top:1px solid var(--line)}
+@container lp (min-width:768px) and (max-width:1099.98px){ .gnav{gap:11px} }
+@container lp (min-width:768px){
+  .step-aim{padding:18px 18px 20px;margin:-4px -6px 0}
+  .faq-btn{font-size:16.5px;padding:22px 0}
+  .faq-a{font-size:15px;padding-bottom:24px}
+  .facts-row{grid-template-columns:repeat(2,auto);column-gap:56px;row-gap:18px}
+}
 </style>
 </head>
 <body>
@@ -767,6 +807,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <a href="#flow">申込み</a>
         <a href="#monitor">お願い</a>
         <a href="#safety">安心</a>
+        <a href="#faq">質問</a>
         <a href="#story">想い</a>
       </nav>
       <a class="btn" href="https://forms.gle/cwgHr7FHGPj233cW9" target="_blank" rel="noopener">無料相談に申し込む <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
@@ -780,6 +821,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <a href="#flow">申込み</a>
         <a href="#monitor">お願い</a>
         <a href="#safety">安心</a>
+        <a href="#faq">質問</a>
         <a href="#story">想い</a>
     </nav>
   </header>
@@ -797,7 +839,8 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
           <div class="facts-row">
             <div><span class="ico" data-icon="yen" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-yen"/></svg></span><span>モニター価格<b>99,000<span class="jp">円（税込）</span></b></span></div>
             <div><span class="ico" data-icon="calendar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span><span>期間<b>3<span class="jp">ヶ月〜</span></b></span></div>
-            <div><span class="ico" data-icon="people" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></span><span>定員<b>3<span class="jp">名まで</span></b></span></div>
+            <div><span class="ico" data-icon="people" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></span><span>モニター定員<b>3<span class="jp">名まで</span></b></span></div>
+            <div><span class="ico" data-icon="talk" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-talk"/></svg></span><span>形式<b><span class="jp">講師と</span>1<span class="jp">対</span>1</b></span></div>
           </div>
           <a class="btn" href="https://forms.gle/cwgHr7FHGPj233cW9" target="_blank" rel="noopener">無料相談に申し込む <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
         </div>
@@ -817,7 +860,8 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <li><a href="#flow"><span>06</span>申込みの流れ</a></li>
         <li><a href="#monitor"><span>07</span>モニターの条件</a></li>
         <li><a href="#safety"><span>08</span>安心のために</a></li>
-        <li><a href="#story"><span>09</span>プログラムへの想い</a></li>
+        <li><a href="#faq"><span>09</span>よくある質問</a></li>
+        <li><a href="#story"><span>10</span>プログラムへの想い</a></li>
       </ol>
     </div>
   </nav>
@@ -849,7 +893,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
             <li>周囲の期待やその場の反応に流されず、<b>［自分なりの判断基準］</b>を持ちたい</li>
             <li>日々の選択に迷ったとき、<b>［”どう在りたいか”に立ち返れる］</b>ようになりたい</li>
             <li>過去の体験を振り返り、<b>［自分の価値観がどのように形づくられたか］</b>を知りたい</li>
-            <li>“何を得たか”という結果よりも、<b>［”どう生きているか”というプロセス］</b>を大切に生きたい</li>
+            <li>“何を得たか”という結果よりも、<b>［“どう生きるか”というプロセス］</b>を大切にしたい</li>
             <li>未完成のプログラムを一緒に育てることに関心がある</li>
           </ul>
         </div>
@@ -859,7 +903,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
             <li>今すぐ解決が必要な緊急の課題があり、専門的な支援を優先すべき方</li>
             <li>医療・治療・カウンセリングの代替を求めている方</li>
             <li>転職や組織設計など、特定のテーマの解決だけを目的としている方</li>
-            <li>ご自身の経験を振り返るワークや対話に取り組む時間を確保したくない方</li>
+            <li>ご自身の経験を振り返るワークや対話の時間を確保するのが難しい方</li>
             <li>決まった正解を教えてもらい、すぐに結果が出る方法を求めている方</li>
           </ul>
         </div>
@@ -885,14 +929,14 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
           <div class="chg-card to">一度立ち止まり、アイデンティティを判断基準にして選び直せる</div>
         </div>
         <div class="chg-row">
-          <div class="chg-card now">似た場面で同じような行動を繰り返してしまう</div>
+          <div class="chg-card now">似た場面で同じような行動を<span class="nw">繰り返してしまう</span></div>
           <div class="chg-arrow" aria-hidden="true"><span class="arr-ico"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
           <div class="chg-card to">その行動が生まれる理由を価値観まで遡ることで、行動の背景に気づき、別の選択肢を検討できる</div>
         </div>
         <div class="chg-row">
           <div class="chg-card now">落ち込むと、いつもの自分に戻りづらい</div>
           <div class="chg-arrow" aria-hidden="true"><span class="arr-ico"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
-          <div class="chg-card to">自分が大切にしたい在り方にいつでもすぐに戻れる・移れる方法を身につける</div>
+          <div class="chg-card to">自分が大切にしたい在り方に、すぐに立ち戻り、切り替えられる方法を身につける</div>
         </div>
       </div>
       </div>
@@ -905,15 +949,15 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
       <div class="sec-head" data-orn="3"><div class="sec-label"><span class="num">03</span><span class="en">Difference</span></div><h2>一般的な自己理解ワーク・AIとの壁打ちとの違い</h2></div>
       <div class="sec-body">
       <div class="lead-wide">
-        <p>自分のことを理解したい、価値観を知りたいと思ったときに使える方法として、書籍にあるような一般的な自己理解ワークや、AIとの壁打ちがあります。BIDPは、価値観やアイデンティティを理解するだけでなく、<b>自分が大切にしたい「どう在りたいか」を設計し、日常の選択に活かす</b>ところまで取り組みます。700時間以上価値観を読み解いてきたプロコーチとしての実務経験と、7年間の自己実験を通して得られたアイデンティティの設計論を凝縮した、”あり方”特化のプログラムです。</p>
+        <p>自分のことを理解したい、価値観を知りたいと思ったときに使える方法として、書籍にあるような一般的な自己理解ワークや、AIとの壁打ちがあります。BIDPは、価値観やアイデンティティを理解するだけでなく、<b>自分が大切にしたい「どう在りたいか」を設計し、日常の選択に活かす</b>ところまで取り組みます。700時間以上価値観を読み解いてきたプロコーチとしての実務経験と、7年間の自己実験を通して得られたアイデンティティの設計論を凝縮した、“あり方”に特化したプログラムです。</p>
       </div>
       </div>
       <table class="tbl compare wide">
         <thead><tr><th></th><th><span class="th-ico"><span class="ico" data-icon="book" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></span>一般的な自己理解ワーク</span></th><th><span class="th-ico"><span class="ico" data-icon="chat-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat-ai"/></svg></span>AIとの壁打ち</span></th><th class="col-bidp"><span class="th-ico"><span class="ico" data-icon="compass" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></span>BIDP</span></th></tr></thead>
         <tbody>
-          <tr><th>内容</th><td data-label="一般的な自己理解ワーク">価値観や強み・弱みなどを知り、自己理解を深める</td><td data-label="AIとの壁打ち">入力したプロンプトに応じて、価値観や考えを整理・考察できる。自分の専門性に質が依存する</td><td class="is-bidp col-bidp" data-label="BIDP">価値観だけでなく<b>アイデンティティ（ID）まで</b>扱う。自己理解に加えて、<b>設計まで</b>扱う</td></tr>
+          <tr><th>内容</th><td data-label="一般的な自己理解ワーク">価値観や強み・弱みなどを知り、自己理解を深める</td><td data-label="AIとの壁打ち">入力したプロンプトに応じて、価値観や考えを整理・考察できる。回答の質は、使う側の知識や問いかけ方に左右される</td><td class="is-bidp col-bidp" data-label="BIDP">価値観だけでなく<b>アイデンティティ（ID）まで</b>扱い、自己理解にとどまらず<b>設計まで</b>行う</td></tr>
           <tr><th>進め方</th><td data-label="一般的な自己理解ワーク">書籍を読んだ上での個人ワークや、講座と複数人でのワークの形式</td><td data-label="AIとの壁打ち">自分のペースでAIに問いかけて、考えを深める</td><td class="is-bidp col-bidp" data-label="BIDP">講義と個人ワーク（AIも活用）に加えて、<b>プロコーチとの対話</b>を組み合わせる</td></tr>
-          <tr><th>整理・設計の仕方</th><td data-label="一般的な自己理解ワーク">ワークや講義を通じて、自分の特性や価値観を知る</td><td data-label="AIとの壁打ち">入力した情報をもとにAIに整理や仮説出しを手伝ってもらう</td><td class="is-bidp col-bidp" data-label="BIDP">個人ワークとAIの整理仮説を素材に、<b>コーチとの対話で価値観とIDの整理と設計を深める</b></td></tr>
+          <tr><th>整理・設計の仕方</th><td data-label="一般的な自己理解ワーク">ワークや講義を通じて、自分の特性や価値観を知る</td><td data-label="AIとの壁打ち">入力した情報をもとにAIに整理や仮説出しを手伝ってもらう</td><td class="is-bidp col-bidp" data-label="BIDP">個人ワークやAIが出した仮説をもとに、<b>コーチとの対話で価値観とIDの整理・設計を深める</b></td></tr>
           <tr><th>手元に残るもの・活用</th><td data-label="一般的な自己理解ワーク">診断結果や記入したワーク、言語化した気づき</td><td data-label="AIとの壁打ち">チャットのログや作成した文章、html</td><td class="is-bidp col-bidp" data-label="BIDP">言語化した価値観・ID、対話を通しての気づき、<b>日常に価値観・IDを活用する方法</b></td></tr>
         </tbody>
       </table>
@@ -956,12 +1000,12 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
       <dl class="spec tiles" id="spec">
         <div class="spec-row"><dt>期間</dt><dd>約3ヶ月~（相談によって延長あり）</dd></div>
         <div class="spec-row"><dt>回数・時間</dt><dd><ul class="blist"><li>月2回、1回50分の講義/セッション</li><li>個人ワーク（合計15~20時間程度を想定）</li></ul></dd></div>
-        <div class="spec-row"><dt>実施形式</dt><dd><ul class="blist"><li>講義/セッション：Google Meet</li><li>ワーク：Notion・Google Sheets</li><li>日々の連絡：LINEまたはMessenger</li></ul></dd></div>
+        <div class="spec-row"><dt>実施形式</dt><dd><ul class="blist"><li>講義/セッション：講師とのマンツーマン（1対1）、Google Meet</li><li>ワーク：Notion・Google Sheets</li><li>日々の連絡：LINEまたはMessenger</li></ul></dd></div>
         <div class="spec-row"><dt>料金</dt><dd>モニター価格：税込99,000円<br>　※<a class="textlink" href="#monitor">モニター条件あり</a><br>　※正規価格は税込220,000円を想定</dd></div>
         <div class="spec-row"><dt>支払方法・期日</dt><dd>プログラム開始前日までに銀行振込（分割可・要相談）</dd></div>
         <div class="spec-row"><dt>定員</dt><dd>最大3名</dd></div>
-        <div class="spec-row"><dt>開始時期・日程</dt><dd><ul class="blist"><li>2027年1月開始想定（調整可）</li><li>講義/セッションの各日程は相談のうえ決定</li></ul></dd></div>
-        <div class="spec-row"><dt>AIの利用</dt><dd><ul class="blist"><li>受講者本人が個人ワークのための整理の補助として利用する</li><li>プロンプトとAI活用ノウハウはこちらから提供</li></ul></dd></div>
+        <div class="spec-row"><dt>開始時期・日程</dt><dd><ul class="blist"><li>2027年1月開始想定<span class="nw">（調整可）</span></li><li>講義/セッションの各日程は相談のうえ決定</li></ul></dd></div>
+        <div class="spec-row"><dt>AIの利用</dt><dd><ul class="blist"><li>受講者ご自身が、個人ワークの整理を補助するツールとして利用する</li><li>プロンプトとAI活用ノウハウはこちらから提供</li></ul></dd></div>
       </dl>
 
       <div class="h3-row"><h3>コンテンツ</h3><p class="legend">ID＝アイデンティティ／BI＝ベストアイデンティティ</p></div>
@@ -970,7 +1014,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <li class="step">
           <div class="step-badge"><span class="step-num">1</span><span class="step-name">理解する</span></div>
           <div class="step-card">
-            <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>価値観・ID・BIの仕組みを理解し、自分を深く知るための共通言語を得る</li><li>言動の不一致を性格やスキル不足として決めつけず、背景を観察する</li><li>BIが日々の判断軸になる理由を理解する</li></ul></div>
+            <div class="step-col step-aim"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>価値観・ID・BIの仕組みを理解し、自分を深く知るための<span class="nw">共通言語を得る</span></li><li>言動の不一致を性格やスキル不足として決めつけず、背景を観察する</li><li>BIが日々の判断軸になる理由を<span class="nw">理解する</span></li></ul></div>
             <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lecture"/></svg></span>講義</div><ul class="blist"><li>本プログラムの全体像</li><li>価値観・ID・BIの定義、類義語</li><li>価値観と行動の関係性</li><li>価値観の形成プロセス</li><li>IDの特性と発生条件</li><li>心の防衛理論と自己愛</li></ul></div>
             <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="work" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-work"/></svg></span>ワーク</div><ul class="blist"><li>アイデンティティシステムワーク</li><li>防衛パターン発見ワーク</li></ul></div>
           </div>
@@ -978,7 +1022,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <li class="step">
           <div class="step-badge"><span class="step-num">2</span><span class="step-name">設計する</span></div>
           <div class="step-card">
-            <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>経験から自分の価値観を見出し、複数のIDを言語化する</li><li>自分の繰り返す反応や行動のパターンに気づく</li><li>大切にしたい価値観を主体的に選び、BIを仮置きする</li></ul></div>
+            <div class="step-col step-aim"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>経験から自分の価値観を見出し、複数のIDを言語化する</li><li>自分の繰り返す反応や行動のパターンに気づく</li><li>大切にしたい価値観を主体的に選び、BIを仮置きする</li></ul></div>
             <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lecture"/></svg></span>講義</div><ul class="blist"><li>IDの強化と記憶</li><li>思い込み・願い・リフレーミング</li><li>否定とコンテクスト</li><li>浅い価値観と深い価値観</li></ul></div>
             <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="work" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-work"/></svg></span>ワーク</div><ul class="blist"><li>認知体験リフレーミングワーク</li><li>IDパターン発見ワーク</li><li>高次の意図探索ワーク</li></ul></div>
           </div>
@@ -986,8 +1030,8 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <li class="step">
           <div class="step-badge"><span class="step-num">3</span><span class="step-name">活用する</span></div>
           <div class="step-card">
-            <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>日常の判断や違和感に気づく手がかりとしてBIを使う</li><li>別のIDからBIに戻る・移る方法を身につける</li><li>BIを見直し磨いていくきっかけを作る</li></ul></div>
-            <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lecture"/></svg></span>講義</div><ul class="blist"><li>行動と習慣の原理と技法</li><li>コンテクストの設計</li><li>身体・ホルモン・心の関係と操作</li></ul></div>
+            <div class="step-col step-aim"><div class="step-lbl"><span class="ico" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span>ねらい</div><ul class="blist"><li>日常の判断や違和感に気づく手がかりとしてBIを使う</li><li>別のIDからBIへ立ち戻る・切り替える方法を身につける</li><li>BIを見直し磨いていくきっかけを作る</li></ul></div>
+            <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lecture"/></svg></span>講義</div><ul class="blist"><li>行動と習慣の原理と技法</li><li>コンテクストの設計</li><li>身体・ホルモン・心の関係と整え方</li></ul></div>
             <div class="step-col"><div class="step-lbl"><span class="ico" data-icon="work" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-work"/></svg></span>ワーク</div><ul class="blist"><li>IDハビットデザインワーク</li><li>IDフラット化ワーク</li><li>アンカリングワーク</li></ul></div>
           </div>
         </li>
@@ -1011,8 +1055,8 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
       <div class="sec-body">
       </div>
       <ol class="flow wide">
-        <li><span class="ico" data-icon="form" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-form"/></svg></span><b>無料相談申込フォームの送信</b><p>無料相談に向けて、氏名・日程調整・質問などを記入いただきます。</p></li>
-        <li><span class="ico" data-icon="video" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><b>無料相談ミーティング</b><p>質問にお答えしながら、お互いの温度感と相性を確かめます（Google Meet・25分）。この場で見送っていただいても問題ありません。無理な勧誘はせず、こちらからお断りする可能性もあります。</p></li>
+        <li><span class="ico" data-icon="form" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-form"/></svg></span><b>無料相談申込フォームの送信</b><p>無料相談に向けて、氏名・希望の時間帯・質問などをご記入いただきます。</p></li>
+        <li><span class="ico" data-icon="video" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><b>無料相談ミーティング</b><p>質問にお答えしながら、お互いの温度感と相性を確かめます（Google Meet・25分）。この場で見送っていただいても問題ありません。無理な勧誘はしません。なお、内容が合わない場合はこちらから<span class="nw">お断りすることもあります。</span></p></li>
         <li><span class="ico" data-icon="handshake" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-handshake"/></svg></span><b>双方合意・参加確定</b><p>モニターを希望される場合は、ミーティング後にチャットでお返事をいただき、初回日程とお支払いを調整します。</p></li>
       </ol>
       <div class="cta wide" id="apply">
@@ -1037,7 +1081,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <li><span class="ico" data-icon="quote" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-quote"/></svg></span><b>受講者の声</b><span>プログラム終了後に改めてお願い予定</span></li>
       </ul>
       <h3>掲載範囲について</h3>
-      <p>受講者の声を掲載する場合、実名orイニシャルor仮名、顔出しの可否はご本人に選んでいただきます。後から変更することもでき、選択によって提供内容や料金が変わることはありません。</p>
+      <p>受講者の声を掲載する場合、実名・イニシャル・仮名のいずれか、また顔出しの可否はご本人に選んでいただきます。後から変更することもでき、選択によって提供内容や料金が変わることはありません。</p>
       <h3>録音・文字起こしについて</h3>
       <p>セッションは基本的にGoogle Meetにて録音・文字起こしを行います。用途はご本人の振り返りと提供側の品質改善の2つで、第三者への共有や公開は行いません。録音なしをご希望の場合もお気軽にご相談ください。</p>
       </div>
@@ -1051,26 +1095,65 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
       <div class="sec-body">
       <h3 class="first">守秘義務・個人情報・AIの利用</h3>
       <p>プログラム内で扱う個人的な内容・ワーク・録音・文字起こしを本人の同意なく外部に出すことはありません。体験談や事例として紹介する場合は、必ず事前に文面をお見せし、ご本人の同意をいただいてから公開します。いただく情報は、本プログラムの提供と改善のためだけに使い、第三者への提供は行いません。</p>
-      <p>個人ワークでAIを利用する際は、基本的には受講者ご自身が利用するAIサービスに、ご自身の判断で情報を入力していただきます。個人情報を入力する場合は、利用するサービスでの情報の保存・利用方法をご確認ください。</p>
+      <p>個人ワークでAIを使う際は、ご自身が利用しているAIサービスに、ご自身の判断で入力していただきます。個人情報を扱う場合は、そのサービスの情報の保存方法や利用規約をご確認ください。</p>
       <h3>免責事項</h3>
       <p>本プログラムは、価値観やアイデンティティについての学び・ワーク・対話を中心とした支援です。医療行為・治療・カウンセリングの代替ではありません。治療中の疾患がある場合は、主治医にご相談のうえご検討ください。</p>
       <h3>途中離脱・返金について</h3>
-      <p>体調やご事情の変化などで続けられなくなった場合は、いつでも中断・辞退できます。未実施分の払い戻しはご遠慮いただいています。</p>
+      <p>体調やご事情の変化などで続けられなくなった場合は、いつでも中断・辞退できます。未実施分の払い戻しには対応いたしかねます。</p>
       </div>
     </div>
   </section>
 
-  <!-- 9 -->
-  <section class="sec" id="story">
+  <!-- 9 よくある質問（2026-12-02 依頼 037 段 2 で追加） -->
+  <section class="sec" id="faq">
+    <div class="in split">
+      <div class="sec-head" data-orn="9"><div class="sec-label"><span class="num">09</span><span class="en">FAQ</span></div><h2>よくある質問</h2></div>
+      <div class="sec-body">
+      <div class="faq">
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">講義・セッションは、グループで受けるのですか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>すべて講師とのマンツーマン（1対1）です。定員の3名はモニターとして受け入れる人数で、お一人ずつ個別に進めます。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">どのくらいの頻度で、どのくらいの期間ですか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>目安は約3ヶ月です。月2回・1回50分の講義/セッションと、合計15〜20時間程度の個人ワークを想定しています。各回の日程や進め方は相談しながら決め、相談によって期間を延ばすこともあります。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">過去の体験など、話したくないことも話す必要がありますか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>話したくないことを、無理に話す必要はありません。どこまで話すか、各ワークにどこまで取り組むかは、相談しながら決めていきます。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q4" aria-expanded="true" aria-controls="faq-a4"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">途中で休んだり、やめたりできますか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>体調やご事情の変化などで続けられなくなった場合は、いつでも中断・辞退できます。休んだあとに再開したい場合は、状況に応じてご相談ください。なお、未実施分の払い戻しには対応いたしかねます（<a class="textlink" href="#safety">08 途中離脱・返金について</a>）。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q5" aria-expanded="true" aria-controls="faq-a5"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">支払い方法と期日を教えてください。分割はできますか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>プログラム開始前日までに、銀行振込でお支払いください。分割も可能です（要相談）。振込手数料はお客様のご負担となります。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q6" aria-expanded="true" aria-controls="faq-a6"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">治療やカウンセリングの代わりになりますか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>なりません。本プログラムは、価値観やアイデンティティについての学び・ワーク・対話を中心とした支援です。治療中の疾患がある場合は、主治医にご相談のうえご検討ください（<a class="textlink" href="#safety">08 免責事項</a>）。</p></div></div></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq-q7" aria-expanded="true" aria-controls="faq-a7"><span class="qa" aria-hidden="true">Q</span><span class="faq-qt">セッションは録音されますか？</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+          <div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq-clip"><div class="faq-a"><span class="qa" aria-hidden="true">A</span><p>基本的にGoogle Meetで録音・文字起こしを行い、ご本人の振り返りと提供側の品質改善にだけ使います。録音なしをご希望の場合も、お気軽にご相談ください（<a class="textlink" href="#monitor">07 録音・文字起こしについて</a>）。</p></div></div></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec bg-tint" id="story">
     <div class="in essay split">
-      <div class="sec-head" data-orn="9"><div class="sec-label"><span class="num">09</span><span class="en">Story</span></div><h2>このプログラムへの<wbr>想い</h2></div>
+      <div class="sec-head" data-orn="10"><div class="sec-label"><span class="num">10</span><span class="en">Story</span></div><h2>このプログラムへの<wbr>想い</h2></div>
       <div class="sec-body">
       <div class="essay-block">
         <p>私はコーチとして、これまで7年間で90名以上、累計700時間を超える対話を重ねてきました。</p>
         <p>その中で、たしかに成果は生まれてきました。意思決定の質とスピードが変わり、事業の成長が加速した方。取締役として、自分らしいリーダーシップの形をつくりあげた方。40代からの生き方の軸を定め直し、尊敬する経営者の会社で役員に抜擢された方。価値観を構造化して転職を決め、年収を大幅に上げた方。人生の優先順位を描き直し、上場という夢に向かって動き出した方もいます。</p>
       </div>
       <div class="essay-block">
-        <p>それでも、私の中には引っかかりが残り続けていました。成果が出るのはあくまで、クライアントが「いま向き合っているテーマ」に対してです。事業、キャリア、人間関係。一つを扱いきっても、役割や環境が変われば、似たような悩み・迷いが別の形で戻ってきてしまいます。<b>特定のテーマを解くだけでは、その人の人生の土台そのものは大きく変わりません</b>。</p>
+        <p>それでも、私の中には引っかかりが残り続けていました。成果が出るのはあくまで、クライアントが「いま向き合っているテーマ」に対してです。事業、キャリア、人間関係。一つを解決しても、役割や環境が変われば、似たような悩み・迷いが別の形で戻ってきてしまいます。<b>特定のテーマを解くだけでは、その人の人生の土台そのものは大きく変わりません</b>。</p>
         <p>では、状況が変わっても揺らがない、<b>もっと本質的で普遍的な変化を起こすには何が必要なのか</b>。この問いは、個人事業主としての活動を始めた2018年からずっと考えてきた「幸福であり続けるには何が必要か」という自分自身の問いと、重なるものでもありました。抽象的かつ壮大で、油断すると胡散臭い自己啓発に転びかねない問いです。</p>
         <p>それでも、向き合い続けてきたのは「他人のモノサシではなく、自分のモノサシで幸福でいたい」「お金や刺激や評価に幸福を依存させたくない」「生き方、あり方を磨いていきたい」という願いが、当時から自分の中にあったからです。</p>
         <p>この問いの答えを探すため、幸福学や心理学はもちろん、脳科学、経営学、文化人類学まで、ジャンルを問わず本を読み漁り、両手では数え切れない講座や研修にお金と時間を注いできました。それでも「これだ」と思える答えは、7年探しても見つからないままでした。</p>
@@ -1079,7 +1162,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <p>転機になったのは、2023年の結婚と出版、2024年の祖父母の他界、2025年春の娘の誕生と、人生の節目が相次いだ数年間です。時間の使い方も、お金の入り方も、人との関わり方も大きく変わり、自分の役割や責任、生きること、死ぬこと、どんな人間で在りたいのかに向き合う機会が一気に増えました。</p>
         <p>そんな過渡期に迎えた2025年7月。もう何度目かわからない「幸福であり続けるには」の問いの整理として、人生全体の論点やビジョン、ミッション、その構造を書き出し、AIを壁打ち相手に整理していたとき。その答えが、ようやく一つの概念にまとまった感覚がありました。それが、このプログラム名にも冠している「<b>ベストアイデンティティ</b>」です。</p>
         <p>コーチングは、いまでも自信をもってお勧めできるアプローチです。ベストアイデンティティは、それを置き換えるものではありません。扱う問いを、目の前のテーマから「自分を最大限活かす生き方・あり方」そのものへと引き上げた考え方です。価値観・アイデンティティの仕組みと構造を根本から理解することで自分のあり方を設計し直し、<b>今後の人生で一生使える・一生ブラッシュアップし続けられる、自分だけの指針</b>をつくっていきます。</p>
-        <p>気づきを得てからさらに1年、自分を実験台としてこのコンセプトを検証してきました。いまは「<b>生まれや今の状況に関係なく、誰もが今よりも健やかに、より幸福に生きられる土台</b>」として使えるものだと確信しています。私自身が、ベストアイデンティティというコンセプトの一番のユーザーです。</p>
+        <p>気づきを得てからさらに1年、自分を実験台としてこのコンセプトを検証してきました。いまは「<b>生まれや今の状況に関係なく、誰もが今よりも健やかに、より幸福に生きられる土台</b>」として使えるものだと確信しています。私自身が、ベストアイデンティティというコンセプトの一番の実践者です。</p>
       </div>
       <div class="essay-block">
         <p>優しくて、責任感があって、ちゃんと生きてきた人ほど、自分のことを後回しにしてしまいます。<b>自分をもっと大切にしたい。周囲に良い影響を与えられる人になりたい。本質的に変わりたい。</b>そういう方にこそ、このコンセプトを届けたいと思っています。</p>
@@ -1090,7 +1173,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
   </section>
 
   <!-- 最後の CTA -->
-  <section class="sec cta-sec">
+  <section class="sec cta-sec bg-tint">
     <div class="in">
       <div class="cta">
         <p>『ベストアイデンティティ設計プログラム（モニター版）』の無料相談はこちらから</p>
@@ -1116,7 +1199,7 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
         <div class="spec-row"><dt>商品代金以外の必要料金</dt><dd>銀行振込の手数料（お客様のご負担となります）、インターネット接続にかかる通信費</dd></div>
         <div class="spec-row"><dt>支払方法・時期</dt><dd>プログラム開始前日までに銀行振込（分割可・要相談）</dd></div>
         <div class="spec-row"><dt>提供時期</dt><dd>2027年1月開始想定（講義/セッションの各日程は相談のうえ決定）</dd></div>
-        <div class="spec-row"><dt>中断・返金</dt><dd>体調やご事情の変化などで続けられなくなった場合は、いつでも中断・辞退できます。未実施分の払い戻しはご遠慮いただいています</dd></div>
+        <div class="spec-row"><dt>中断・返金</dt><dd>体調やご事情の変化などで続けられなくなった場合は、いつでも中断・辞退できます。未実施分の払い戻しには対応いたしかねます</dd></div>
         <div class="spec-row"><dt>動作環境</dt><dd>Google Meet・Notion・Google Sheets が使えるパソコンまたはスマートフォン</dd></div>
       </dl>
   </dialog>
@@ -1290,6 +1373,19 @@ a.logo{text-decoration:none;display:inline-flex;align-items:center;min-height:44
   window.addEventListener('scroll',sync,{passive:true});
   new MutationObserver(sync).observe(snav,{attributes:true,subtree:true,attributeFilter:['aria-current']});
   window.addEventListener('resize',sync); sync();
+})();
+</script>
+<script>
+/* よくある質問：最初は閉じる。押すと開閉（依頼 037） */
+(function(){
+  var root=document.querySelector('.faq'); if(!root) return; root.classList.add('is-init');
+  document.querySelectorAll('.faq-btn').forEach(function(b){
+    var panel=document.getElementById(b.getAttribute('aria-controls'));
+    function set(open){ b.setAttribute('aria-expanded',open); if(open) panel.removeAttribute('data-closed'); else panel.setAttribute('data-closed',''); }
+    set(false);
+    b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
+  });
+  root.offsetHeight; requestAnimationFrame(function(){ root.classList.remove('is-init'); });
 })();
 </script>
 </body>
